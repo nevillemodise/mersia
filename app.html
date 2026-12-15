@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>merSIA | Ask the sector. Get answers you can check.</title>
+<meta name="claude:search" content="Clickable prototype of merSIA, a research assistant joined to a library of sector PDFs. Ask a question and get an answer with page citations drawn only from admin-approved documents; browse the library, contribute a PDF, suggest a paper, save notes. Admins review, approve and upload PDFs. Navy and gold. Similar in spirit to NotebookLM or a document library with AI search.">
+<meta name="description" content="The merSIA National Repository: approved sector PDFs, reviewed by an admin.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23043673'/%3E%3Ctext x='32' y='42' font-family='Georgia,serif' font-size='28' font-weight='700' text-anchor='middle' fill='%23fff'%3Em%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Archivo:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/repository.css">
+</head><body>
+<div class="demo"><div class="wrap"><b>Prototype.</b> Files and notes stay in this browser. Admin demo code: <b>demo</b>. <button id="reset" type="button">Reset demo data</button><span style="margin-left:auto"><a href="index.html">Home</a> &nbsp; <a href="demo.html#welcome">Old workspace</a></span></div></div>
+<nav class="nav"><div class="wrap nav-in">
+  <div class="logos"><img src="assets/merseta-logo.jpg" alt="merSETA"><span class="vdiv"></span><img src="assets/wits-logo.png" alt="University of the Witwatersrand"></div>
+  <span class="wordmark">merSIA<small>Sector Intelligence Assistant</small></span>
+  <div class="tabs" id="tabs">
+    <a data-view="ask">Ask</a><a data-view="browse">Library</a><a data-view="contribute">Contribute</a><a data-view="suggest">Suggest a paper</a><a data-view="notes">Notes</a><a class="adm" data-view="admin" id="admTab" style="display:none">Admin console</a><a class="adm" id="signTab">Sign in</a>
+  </div>
+</div></nav>
+<header class="hero" id="hero"><div class="wrap">
+  <h1>The Library</h1>
+  <p>The National Repository: approved PDFs from merSETA, Wits REAL and partners. Every file is reviewed by an admin first, and only approved files are searchable by merSIA.</p>
+  <form class="search" id="heroSearch"><input id="q" type="search" placeholder="Search title, author, organisation or keyword" autocomplete="off"><button class="btn" type="submit">Search</button></form>
+  <div class="kpis" id="kpis"></div>
+</div></header>
+<main><div class="wrap" id="app"></div></main>
+<div class="scrim" id="scrim"><div class="modal" id="modal"></div></div>
+<div class="toast" id="toast"></div>
+<script src="assets/config.js"></script>
+<script>
+/* mock mode: data stays in the browser. live mode: Supabase (set mode in assets/config.js). */
+(function () {
+  var live = (window.MERSIA_CONFIG || {}).mode === "live";
+  ["assets/indexer.js", live ? "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" : "", live ? "assets/repo-api.live.js" : "assets/repo-api.js", "assets/repository.js"]
+    .filter(Boolean).forEach(function (u) { document.write('<script src="' + u + '"><\/script>'); });
+})();
+</script>
+</body></html>
